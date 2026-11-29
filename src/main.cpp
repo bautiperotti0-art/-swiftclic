@@ -7,13 +7,11 @@
 
 using namespace geode::prelude;
 
-// IDs internos de objetos en Geometry Dash para los orbes
 constexpr int GREEN_ORB_ID = 1022;
 constexpr int BLACK_ORB_ID = 1333;
 constexpr int PURPLE_ORB_ID = 141;
 
-// Ventana emergente del menú de Swift Click
-class SwiftClickPopup : public geode::Popup<> {
+class SwiftClickPopup : public geode::Popup {
 protected:
     CCMenuItemToggler* m_mainToggle = nullptr;
     CCMenuItemToggler* m_greenToggle = nullptr;
@@ -21,14 +19,15 @@ protected:
     CCMenuItemToggler* m_purpleToggle = nullptr;
     TextInput* m_clicksInput = nullptr;
 
-    bool setup() override {
+    bool init() override {
+        if (!Popup::init(310.f, 240.f)) return false;
+
         this->setTitle("Swift Click Menu");
 
         auto winSize = m_mainLayer->getContentSize();
         float startY = winSize.height - 60.f;
         float leftX = 35.f;
 
-        // 1. Interruptor con tilde verde: Swift Click
         m_mainToggle = CCMenuItemToggler::createWithStandardSprites(
             this, menu_selector(SwiftClickPopup::onToggleMain), 0.75f
         );
@@ -42,7 +41,6 @@ protected:
         mainLabel->setPosition({ leftX + 22.f, startY });
         m_mainLayer->addChild(mainLabel);
 
-        // 2. Lugar para poner cuántos clics hacer en un frame
         float row2Y = startY - 38.f;
         auto clicksLabel = CCLabelBMFont::create("Clics por frame:", "goldFont.fnt");
         clicksLabel->setScale(0.55f);
@@ -63,7 +61,6 @@ protected:
         });
         m_mainLayer->addChild(m_clicksInput);
 
-        // 3. Interruptor: Swift click para Green Orbs
         float row3Y = row2Y - 40.f;
         m_greenToggle = CCMenuItemToggler::createWithStandardSprites(
             this, menu_selector(SwiftClickPopup::onToggleGreen), 0.7f
@@ -79,7 +76,6 @@ protected:
         greenLabel->setPosition({ leftX + 20.f, row3Y });
         m_mainLayer->addChild(greenLabel);
 
-        // 4. Interruptor: Swift click para Black Orbs
         float row4Y = row3Y - 34.f;
         m_blackToggle = CCMenuItemToggler::createWithStandardSprites(
             this, menu_selector(SwiftClickPopup::onToggleBlack), 0.7f
@@ -95,7 +91,6 @@ protected:
         blackLabel->setPosition({ leftX + 20.f, row4Y });
         m_mainLayer->addChild(blackLabel);
 
-        // 5. Interruptor: Swift click para Purple Orbs
         float row5Y = row4Y - 34.f;
         m_purpleToggle = CCMenuItemToggler::createWithStandardSprites(
             this, menu_selector(SwiftClickPopup::onTogglePurple), 0.7f
@@ -137,7 +132,7 @@ protected:
 public:
     static SwiftClickPopup* create() {
         auto ret = new SwiftClickPopup();
-        if (ret && ret->initAnchored(310.f, 240.f)) {
+        if (ret && ret->init()) {
             ret->autorelease();
             return ret;
         }
@@ -146,7 +141,6 @@ public:
     }
 };
 
-// Bola flotante persistente que abre el menú al tocarla
 class FloatingBallMenu : public CCMenu {
 protected:
     CCSprite* m_ballSprite = nullptr;
@@ -204,7 +198,6 @@ public:
     }
 };
 
-// Mantiene la bola visible en todas las pantallas
 class $modify(PersistentBallDirector, CCDirector) {
     void willSwitchToScene(CCScene* scene) {
         CCDirector::willSwitchToScene(scene);
@@ -218,7 +211,6 @@ class $modify(PersistentBallDirector, CCDirector) {
     }
 };
 
-// Lógica principal de múltiples clics por frame
 class $modify(SwiftClickLayer, GJBaseGameLayer) {
     struct Fields {
         bool isSwiftClicking = false;
@@ -250,7 +242,6 @@ class $modify(SwiftClickLayer, GJBaseGameLayer) {
     }
 };
 
-// Lógica específica al activar Green, Black y Purple Orbs
 class $modify(SwiftOrbPlayer, PlayerObject) {
     void ringJump(RingObject* ring, bool p1) {
         PlayerObject::ringJump(ring, p1);
