@@ -8,7 +8,36 @@
 	},
 	"id": "batuxgd.swiftclick",
 	"name": "Swift Click",
-	"version": "v1.0.0",
+	"version": "v1.2.0",
 	"developer": "batuxgd",
-	"description": "Permite hacer swift click (presionar y soltar en el mismo frame)."
+	"description": "Menú flotante con Swift Click, clics por frame y soporte para orbes.",
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Swift Click",
+			"default": true
+		},
+		"clicks-per-frame": {
+			"type": "int",
+			"name": "Clics por frame",
+			"default": 1,
+			"min": 1,
+			"max": 20
+		},
+		"green-orbs": {
+			"type": "bool",
+			"name": "Swift click para Green Orbs",
+			"default": false
+		},
+		"black-orbs": {
+			"type": "bool",
+			"name": "Swift click para Black Orbs",
+			"default": false
+		},
+		"purple-orbs": {
+			"type": "bool",
+			"name": "Swift click para Purple Orbs",
+			"default": false
+		}
+	}
 }
