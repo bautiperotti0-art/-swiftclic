@@ -8,9 +8,9 @@
 	},
 	"id": "batuxgd.swiftclick",
 	"name": "Swift Click",
-	"version": "v1.2.0",
+	"version": "v1.3.0",
 	"developer": "batuxgd",
-	"description": "Menú flotante con Swift Click, clics por frame y soporte para orbes.",
+	"description": "Bola desplazable con Swift Click, hasta 1000 clics por frame y soporte para orbes.",
 	"settings": {
 		"enabled": {
 			"type": "bool",
@@ -22,7 +22,7 @@
 			"name": "Clics por frame",
 			"default": 1,
 			"min": 1,
-			"max": 20
+			"max": 1000
 		},
 		"green-orbs": {
 			"type": "bool",
