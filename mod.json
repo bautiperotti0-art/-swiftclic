@@ -1,0 +1,14 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "batuxgd.swiftclick",
+	"name": "Swift Click",
+	"version": "v1.0.0",
+	"developer": "BatuxGD",
+	"description": "Permite hacer swift click (presionar y soltar en el mismo frame)."
+}
