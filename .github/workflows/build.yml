@@ -30,6 +30,7 @@ jobs:
         with:
           combine: true
           sdk: v6.1.0
+          android-ndk-version: 27c
           target: ${{ matrix.config.target }}
 
   package:
@@ -45,4 +46,3 @@ jobs:
         with:
           name: Build Output
           path: ${{ steps.build.outputs.build-output }}
-
