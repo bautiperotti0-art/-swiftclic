@@ -30,7 +30,6 @@ jobs:
         with:
           combine: true
           sdk: v6.1.0
-          android-ndk-version: 27c
           target: ${{ matrix.config.target }}
 
   package:
